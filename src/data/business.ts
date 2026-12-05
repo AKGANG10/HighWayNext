@@ -82,7 +82,9 @@ export const business = {
 export const hasPhone = business.contact.phone.length >= 10;
 export const hasWhatsApp = business.contact.whatsapp.length >= 10;
 
-export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
+// Explicit URL first; on Vercel, fall back to the project's production domain (no scheme in that variable).
+const vercelProduction = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || (vercelProduction ? `https://${vercelProduction}` : "http://localhost:3000")).replace(/\/$/, "");
 
 export const navLinks = [
   { href: "/experience", label: "Experience" },
