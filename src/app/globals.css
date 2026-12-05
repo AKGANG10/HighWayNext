@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────
+   Highway Nest — "The Stop" visual system.
+   The palette follows the light of a day on the highway:
+   paper & asphalt (day) → amber (evening) → navy & lamp light (night).
+   Navy and green come from the supplied logo.
+   ────────────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-poster: var(--font-poster-face), "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-serif: var(--font-serif-face), ui-serif, Georgia, serif;
+
+  --color-night: #050c1a;
+  --color-navy-950: #041127;
+  --color-navy-900: #061b3d;
+  --color-navy-800: #0a2a5c;
+  --color-navy-700: #12397a;
+  --color-navy-600: #1e4e99;
+  --color-navy-300: #8fa7cf;
+  --color-navy-200: #c3d2ea;
+  --color-navy-100: #e2e9f5;
+  --color-navy-50: #f1f5fb;
+
+  --color-sign: #0b6a2d;
+  --color-leaf-800: #00521f;
+  --color-leaf-700: #0b6a2d;
+  --color-leaf-600: #17803b;
+  --color-leaf-500: #27964b;
+  --color-leaf-100: #ddf0e3;
+  --color-leaf-50: #eef8f1;
+
+  --color-paper: #f3ede3;
+  --color-cream-50: #fbf8f3;
+  --color-cream-100: #f5efe5;
+  --color-cream-200: #ebe2d3;
+  --color-sand-300: #e3d4bd;
+  --color-sand-700: #7a4b2e;
+  --color-sand-100: #f6ecdf;
+
+  --color-asphalt: #26292e;
+  --color-paint: #f4efe6;
+  --color-lamp: #f2b35c;
+
+  --color-ink-900: #0d1522;
+  --color-ink-700: #2b3645;
+  --color-ink-500: #5b6675;
+  --color-ink-400: #687280;
+  --color-ink-300: #a8b0ba;
+
+  --shadow-card: 0 1px 2px rgb(13 21 34 / 0.04), 0 8px 24px -12px rgb(13 21 34 / 0.12);
+  --shadow-lift: 0 2px 6px rgb(13 21 34 / 0.05), 0 24px 48px -24px rgb(13 21 34 / 0.22);
+  --shadow-object: 0 50px 90px -40px rgb(40 22 8 / 0.55), 0 18px 30px -18px rgb(40 22 8 / 0.35);
+}
+
+/* Poster type: condensed, uppercase, tight — highway lettering. */
+@utility poster {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.005em;
+}
+
+/* Editorial italic accent. */
+@utility accent {
+  font-family: var(--font-serif);
+  font-style: italic;
+  letter-spacing: -0.01em;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream-50 font-sans text-ink-900 antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--color-lamp);
+    color: var(--color-night);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-navy-600);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  .container-hn {
+    @apply mx-auto w-full max-w-[1320px] px-5 sm:px-8 lg:px-12;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .display-xl {
+    @apply poster;
+    font-size: clamp(3.75rem, 10vw, 9.5rem);
+  }
+  .display-lg {
+    @apply poster;
+    font-size: clamp(2.75rem, 6.4vw, 6rem);
+  }
+  .display-md {
+    @apply poster;
+    font-size: clamp(2.1rem, 3.8vw, 3.5rem);
+  }
+  .eyebrow {
+    @apply font-sans text-xs font-semibold uppercase tracking-[0.2em];
+  }
+  /* Small scene index, like a film chapter marker. */
+  .scene-index {
+    @apply font-sans text-[0.7rem] font-semibold uppercase tracking-[0.24em];
+  }
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Text that reveals a photo through its letters. */
+  .text-photo {
+    color: transparent;
+    background-size: cover;
+    background-position: center;
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+}
+
+/* ── Reduced motion: scenes become static, one screen each. ── */
+@media (prefers-reduced-motion: reduce) {
+  .film-track {
+    height: auto !important;
+  }
+  .film-stage {
+    position: relative !important;
+    min-height: 100svh;
+  }
+  .rm-reset {
+    transform: none !important;
+    clip-path: none !important;
+    opacity: 1 !important;
+  }
+  .rm-hide {
+    display: none !important;
+  }
+}
